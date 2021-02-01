@@ -1,4 +1,4 @@
-##Deploy PostgreSQL Operator
+## Deploy PostgreSQL Operator
 - Create a namespace for the operator
 ```
 kubectl create namespace pgo
