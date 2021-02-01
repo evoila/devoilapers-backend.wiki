@@ -16,7 +16,7 @@ EOF
 ```
 kubectl get serviceaccounts/${accountname} -o yaml
 ```
-and example output is like this
+and an example output will look like this
 ```
 apiVersion: v1
 kind: ServiceAccount
