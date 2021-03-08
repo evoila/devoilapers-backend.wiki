@@ -10,7 +10,7 @@ export KUB_TEMP_PREFIX=user0
 ```
 
 where `user0` is our unqiue new user prefix.
-In the next step we have to save the following yaml script to a file called `new_user_template.yaml`
+In the next step we have to save the following yaml script to a file called `new_user_template.yaml` or use the template in `.github/create_service_account.yaml`.
 
 ```yaml
 apiVersion: v1
@@ -51,3 +51,22 @@ subjects:
 - kind: ServiceAccount
   name: $KUB_TEMP_PREFIX-user
   namespace: $KUB_TEMP_PREFIX-namespace
+```
+
+To replace the environment variables `$KUB_TEMP_PREFIX` in the ` new_user_template.yaml` file with the acutal value `user0` we can use the `envsubst` tool. The following script will create a new file called `new_user.yaml` with the prefix filled. Ensure that you use two different files for source and target.
+
+```bash
+envsubst < new_user_template.yaml > new_user.yaml
+```
+
+Now we can apply the file to our cluster to create every kubernetes ressource that represents a user in our application.
+
+```bash
+kubectl apply -f new_user.yaml
+```
+
+After the file has been applied our cluster contains:
+- A namespace called `user0-namespace`
+- A clusterrole called `user0-role`
+- A serviceaccount called `user0-user`
+- A clusterrolebinding called `user0-clusterrolebinding`
