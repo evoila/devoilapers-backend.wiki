@@ -4,7 +4,7 @@ The crunchydata PostgreSQL operator provides utilities to create and manage post
 ### Prerequisite
 Ensure that the [Operator Lifecycle Manager(OLM)](https://github.com/evoila/devoilapers-backend/wiki/Install-Operator-Lifecycle-Manager) is installed
   
-### Deploy PostgreSQL Operator
+### Install the operator
 In order to deploy a postgres operator you have to create a reserved namespace "pgo" first. This can be done by executing:
 
 ```
