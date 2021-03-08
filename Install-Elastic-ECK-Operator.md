@@ -4,7 +4,7 @@ The elastic ECK Operator provides utilities to create and manage elasticsearch a
 ### Prerequisite
 Ensure that the [Operator Lifecycle Manager(OLM)](https://github.com/evoila/devoilapers-backend/wiki/Install-Operator-Lifecycle-Manager) is installed
   
-### Deploy the operator
+### Install the operator
 The deployment of a eck operator can be done by executing:
 
 ```
