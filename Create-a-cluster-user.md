@@ -13,7 +13,7 @@ export NGINX_NAMESPACE=kube-system
 where `user0` is our unqiue new user prefix and the kube-system where the nginx is deployed.
 In the next step we will use the template in `.github/create_service_account.yaml`.
 
-To replace the environment variables `$KUB_TEMP_PREFIX` in the ` new_user_template.yaml` file with the acutal value `user0` we can use the `envsubst` tool. The following script will create a new file called `new_user.yaml` with the prefix filled. Ensure that you use two different files for source and target.
+To replace the environment variables in  the file with the acutal value we can use the `envsubst` tool. The following script will create a new file called `new_user.yaml` with the prefix filled. Ensure that you use two different files for source and target.
 
 ```bash
 envsubst < .github/create_service_account.yaml > new_user.yaml
