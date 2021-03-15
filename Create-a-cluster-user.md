@@ -2,15 +2,16 @@
 In order to use the application a user has to be created on the cluster. What this actually means is that we have to create a service account, clusterroles and rolebindings in our cluster.
 
 ### Create a new user
-To create a new user by using the provided yaml script we have to define a cluster unique prefix first.
+To create a new user by using the provided yaml script we have to define a cluster unique prefix and nginx namespace first.
 This can be done by executing:
 
 ```bash
 export KUB_TEMP_PREFIX=user0
+export NGINX_NAMESPACE=kube-system
 ```
 
-where `user0` is our unqiue new user prefix.
-In the next step we have to save the following yaml script to a file called `new_user_template.yaml` or use the template in `.github/create_service_account.yaml`.
+where `user0` is our unqiue new user prefix and the kube-system where the nginx is deployed.
+In the next step we will use the template in `.github/create_service_account.yaml`.
 
 ```yaml
 apiVersion: v1
@@ -56,7 +57,7 @@ subjects:
 To replace the environment variables `$KUB_TEMP_PREFIX` in the ` new_user_template.yaml` file with the acutal value `user0` we can use the `envsubst` tool. The following script will create a new file called `new_user.yaml` with the prefix filled. Ensure that you use two different files for source and target.
 
 ```bash
-envsubst < new_user_template.yaml > new_user.yaml
+envsubst < .github/create_service_account.yaml > new_user.yaml
 ```
 
 Now we can apply the file to our cluster to create every kubernetes ressource that represents a user in our application.
