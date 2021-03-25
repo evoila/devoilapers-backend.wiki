@@ -3,7 +3,7 @@
 `kubectl apply -f minio_docker.yaml`
 
 ## YAML
-``
+```
 # Create Namespace
 apiVersion: v1
 kind: Namespace
@@ -106,4 +106,4 @@ spec:
             backend:
               serviceName: minio-service
               servicePort: 9000
-``
+```
