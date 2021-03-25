@@ -1,5 +1,5 @@
 ## Apply this YAML with kubectl
-
+Change USERNAME and PASSWORD and execute the yaml with the following command 
 `kubectl apply -f minio_docker.yaml`
 
 ## YAML
