@@ -1,6 +1,11 @@
 ## Devoilapers-backend Wiki
 This wiki guides you how to setup your kubernetes cluster. You will be guided how to get the backend up and running.
 
+### Prerequirements
+- Linux distribution
+- Bash as a default interpreter 
+- Valid default kubectl tool (since scripts will use the command)
+
 ### Steps to get everything up and running
 1. [Install and configure Minikube](https://github.com/evoila/devoilapers-backend/wiki/Install-Minikube)
 2. [Install the kubernetes command line tool kubectl](https://github.com/evoila/devoilapers-backend/wiki/Install-Kubectl)
