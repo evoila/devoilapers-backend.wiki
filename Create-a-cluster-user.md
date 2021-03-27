@@ -1,7 +1,17 @@
 ## Create a cluster user
 In order to use the application a user has to be created on the cluster. What this actually means is that we have to create a service account, clusterroles and rolebindings in our cluster.
 
-### Create a new user
+### Create a new user using our script
+To create a new user you can use the provided script in the `scripts` directory. The script will ask for a username and your nginx namespace. Please **ensure you know your nginx namespace**. Within minikube it is `kube-system`. The **username must be alphanumeric lowercase**. **Ensure youre working directory is the repository root**. You can execute it with the following command:
+
+```bash
+./scripts/CreateUser.sh
+```
+
+
+
+
+### Create a new user using yaml
 To create a new user by using the provided yaml script we have to define a cluster unique prefix and nginx namespace first.
 This can be done by executing:
 
