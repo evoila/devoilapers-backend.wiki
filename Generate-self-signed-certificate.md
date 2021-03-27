@@ -1,21 +1,12 @@
-Use these commands to generate CAs 
+To generate self signed certificates we can use OpenSSL to generate them. Within the `scripts` directory you will find an script called GenerateSelfsignedCertificates. The script will ask you for a _CN_. This is your hostname that you would like to specificy. If your domain i.e. is ingress.local and you would like to issue a certificate for an pgo ingress you could use `pgo.ingress.local` as a CN. You can execute it the script with the following command:
 
 ```
-export CN=my.domain.de
-
-# generate tls key
-openssl req -new -x509 -days 365 -nodes -text -out tls_private.crt -keyout tls_private.key -subj "/CN="$CN
-chmod og-rwx tls_private.key
-
-# generate root ca
-openssl req -new -nodes -text -out root_ca.csr -keyout root_ca.key -subj "/CN="$CN
-chmod og-rwx root_ca.key
-
-# on some linux systems remove /etc/ssl/openssl.cnf
-openssl x509 -req -in root_ca.csr -text -days 3650 -extfile /etc/ssl/openssl.cnf -extensions v3_ca -signkey root_ca.key -out root_ca.crt
-
-openssl req -new -nodes -text -out tls_private.csr -keyout tls_private.key -subj "/CN="$CN
-chmod og-rwx tls_private.key
-
-openssl x509 -req -in tls_private.csr -text -days 365 -CA root_ca.crt -CAkey root_ca.key -CAcreateserial -out tls_private.crt
+./scripts/GenerateSelfsignedCertificates
 ```
+
+As a result several files get generated. The files you will propably heavily use are:
+- public tls key (Kubernetes: tls.crt): `server.crt`
+- private tls key (Kubernetes: tls.key): `server.key`
+- root ca (Kubernetes: ca.crt): `root.crt`
+
+If your script runs into an error. You may do not have an openssl config in `/etc/ssl/openssl.cnf`. You can try to delete -extfile /etc/ssl/openssl.cnf from the script.
