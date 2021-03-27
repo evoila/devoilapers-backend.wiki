@@ -29,4 +29,5 @@ After the file has been applied our cluster contains:
 - A namespace called `user0-namespace`
 - A clusterrole called `user0-role`
 - A serviceaccount called `user0-user`
-- A clusterrolebinding called `user0-clusterrolebinding`
+- A clusterrolebinding called `user0-clusterrolebinding` 
+- A clusterrolebinding called `user0-nginx-clusterrolebinding`
