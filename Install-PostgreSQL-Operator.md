@@ -17,7 +17,7 @@ To make the operator/pgo accessible from outside of the cluster **you must** dep
 Therfore you have to create an tls secret in the operator namespace `pgo`. If you want to use self signed certificates you can look into the [wiki page](https://github.com/evoila/devoilapers-backend/wiki/Generate-self-signed-certificate) of how to generate them. Keep in mind that the certificate must be valid for the hostname that you will specify after the secret deployment.
 
 ```
-kubectl create secret tls my-tls-secret --cert=path/to/cert/file --key=path/to/key/file -n pgo
+kubectl create secret tls pgoservicetls --cert=path/to/cert/file --key=path/to/key/file -n pgo
 ```
 
 After the secret is successfully deployed. We can deploy the ingress to make the operator accessible from outside. The following script will ask for a pgo hostname. If youre domain is ingress.local your a valid hostname would be `pgo.ingress.local`.  **Ensure the working directory is the repository root**. 
