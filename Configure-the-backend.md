@@ -83,3 +83,13 @@ To start the application with the config file we have to pass the parameters `st
 
 ## Start the app in demo mode with a config file:
 To start the application in the demo mode (without a real cluster) with the config file we have to pass the parameters `demo -c configs/appconfig.json`. If your config file has relative paths, then ensure you have set the correct working directory for the application.
+
+## Start the app with docker
+The application can be build and executed using docker. The following commands will build and start the container:
+
+```bash
+docker build -t devoilapers-backend .
+docker run --name devoilapers-backend -v /home/backendConfigDir/:/usr/src/app/configs  -p 8080:8080 devoilapers-backend
+```
+
+Ensure that you replace `/home/backendConfigDir/` with a path to a directory which contains the configuration files.
