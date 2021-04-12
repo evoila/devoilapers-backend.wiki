@@ -92,4 +92,4 @@ docker build -t devoilapers-backend .
 docker run --name devoilapers-backend -v /home/backendConfigDir/:/usr/src/app/configs  -p 8080:8080 devoilapers-backend
 ```
 
-Ensure that you replace `/home/backendConfigDir/` with a path to a directory which contains the configuration files.
+Ensure that you replace `/home/backendConfigDir/` with a path to a directory which contains the configuration files. Ensure the app config file is named appconfig_docker.json. Be careful with relative paths as the working directory will be the repository root and not the configuration folder.
